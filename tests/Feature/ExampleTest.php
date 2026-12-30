@@ -1,7 +1,7 @@
 <?php
 
-test('returns a successful response', function () {
-    $response = $this->get(route('home'));
+test('guests are redirected from the start page to the login page', function () {
+    $response = $this->get('/');
 
-    $response->assertOk();
+    $response->assertRedirect('/login');
 });
