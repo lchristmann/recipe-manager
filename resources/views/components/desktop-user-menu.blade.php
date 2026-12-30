@@ -37,6 +37,7 @@
             <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
                 {{ __('Settings') }}
             </flux:menu.item>
+            @unless (config('demo.enabled'))
             <form method="POST" action="{{ route('logout') }}" class="w-full">
                 @csrf
                 <flux:menu.item
@@ -49,6 +50,7 @@
                     {{ __('Log Out') }}
                 </flux:menu.item>
             </form>
+            @endunless
         </flux:menu.radio.group>
     </flux:menu>
 </flux:dropdown>

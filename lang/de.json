@@ -57,7 +57,6 @@
     "Verify Email Address": "E-Mail-Adresse bestätigen",
     "Whoops!": "Ups!",
     "You are receiving this email because we received a password reset request for your account.": "Du erhältst diese E-Mail, weil wir einen Antrag auf eine Zurücksetzung deines Passworts bekommen haben.",
-
     "2FA Recovery Codes": "2FA-Wiederherstellungscodes",
     "A new verification link has been sent to the email address you provided during registration.": "Ein neuer Bestätigungslink wurde an die E-Mail-Adresse gesendet, die du bei der Registrierung angegeben hast.",
     "A new verification link has been sent to your email address.": "Ein neuer Verifizierungslink wurde an deine E-Mail-Adresse gesendet.",
@@ -256,7 +255,6 @@
     "Write a reply...": "Schreibe eine Antwort...",
     "Your email address is unverified.": "Deine E-Mail-Adresse ist nicht verifiziert.",
     "Your inbox is empty.": "Dein Posteingang ist leer.",
-
     "Zinc": "Zink",
     "Red": "Rot",
     "Orange": "Orange",
@@ -274,5 +272,7 @@
     "Purple": "Lila",
     "Fuchsia": "Fuchsia",
     "Pink": "Pink",
-    "Rose": "Rosa"
+    "Rose": "Rosa",
+    "This is a public demo – changes are visible to everyone.": "Dies ist eine öffentliche Demo – Änderungen sind für alle sichtbar.",
+    "Get Recipe Manager": "Recipe Manager selbst nutzen"
 }

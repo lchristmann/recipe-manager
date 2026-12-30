@@ -1,0 +1,82 @@
+# Public demo stack (https://recipe-manager.de) - see docs/DEMO.md.
+#
+# Fully separate from any other Recipe Manager instance on the host: own compose project, containers, database,
+# volumes and .env. The images are built on a developer machine with docker/demo/build.sh and loaded with
+# `docker load` (never pulled from or pushed to a registry).
+#
+# Only `demo-web` is attached to the external reverse-proxy network. Its name is unique on purpose: the proxy
+# must never see generic names like `web`, `php-fpm` or `postgres` that other stacks on that network also use.
+name: recipe-manager-demo
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+
+services:
+  demo-web:
+    image: recipe-manager-demo-nginx:local
+    container_name: recipe-manager-demo-web
+    restart: unless-stopped
+    # Upload limit of the demo: the stock config allows 120M, a public demo needs far less
+    command: ["sh", "-c", "sed -i 's/client_max_body_size .*/client_max_body_size 10M;/' /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'"]
+    volumes:
+      - demo-storage:/var/www/storage:ro
+    networks: [internal, recipe-manager-demo-network]
+    depends_on:
+      php-fpm: { condition: service_healthy }
+    mem_limit: 128m
+    pids_limit: 100
+    logging: *logging
+
+  php-fpm:
+    image: recipe-manager-demo:local
+    container_name: recipe-manager-demo-php-fpm
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - demo-storage:/var/www/storage
+      - ./uploads.ini:/usr/local/etc/php/conf.d/zz-demo-uploads.ini:ro
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "php-fpm-healthcheck || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      postgres: { condition: service_healthy }
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+    logging: *logging
+
+  postgres:
+    image: postgres:16
+    container_name: recipe-manager-demo-postgres
+    restart: unless-stopped
+    user: postgres
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-app}
+      POSTGRES_USER: ${DB_USERNAME:-laravel}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes:
+      - demo-postgres-data:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "pg_isready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 256m
+    pids_limit: 100
+    logging: *logging
+
+networks:
+  # private to this stack (web <-> php-fpm <-> postgres); nothing else is attached
+  internal: {}
+  # shared with the reverse proxy (Nginx Proxy Manager): create once with `docker network create recipe-manager-demo-network`
+  recipe-manager-demo-network:
+    external: true
+
+volumes:
+  demo-storage:
+  demo-postgres-data:

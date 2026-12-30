@@ -13,6 +13,8 @@
 
             <flux:spacer />
 
+            <x-language-switch class="me-2"/>
+
             <flux:dropdown position="top" align="end">
                 <flux:profile
                     :avatar="auth()->user()->profileImageUrl()"
@@ -59,6 +61,7 @@
                         </flux:menu.item>
                     </flux:menu.radio.group>
 
+                    @unless (config('demo.enabled'))
                     <form method="POST" action="{{ route('logout') }}" class="w-full">
                         @csrf
                         <flux:menu.item
@@ -71,6 +74,7 @@
                             {{ __('Log Out') }}
                         </flux:menu.item>
                     </form>
+                    @endunless
                 </flux:menu>
             </flux:dropdown>
         </flux:header>

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\DemoHomeController;
+use App\Http\Controllers\DemoLanguageController;
 use App\Http\Controllers\HomeRedirectController;
 use App\Http\Controllers\RecipeImageController;
 use App\Http\Controllers\UserImageController;
@@ -48,5 +50,12 @@ Route::middleware(['auth'])->group(function () {
     Route::livewire('/notifications', 'pages::notifications.index')
         ->name('notifications.index');
 });
+
+if (config('demo.enabled')) {
+    // Public demo (see config/demo.php): language switch + start page in the visitor's language.
+    // Registered last on purpose: for the same URI the last route wins, so this replaces the default '/'.
+    Route::get('/language/{locale}', DemoLanguageController::class)->name('demo.language');
+    Route::get('/', DemoHomeController::class)->middleware('auth')->name('home');
+}
 
 require __DIR__.'/settings.php';

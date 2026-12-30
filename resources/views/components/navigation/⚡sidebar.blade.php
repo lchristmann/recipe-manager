@@ -82,6 +82,10 @@ new class extends Component {
             <flux:sidebar.collapse class="lg:hidden"/>
         </flux:sidebar.header>
 
+        @if (config('demo.enabled'))
+            <x-language-switch/>
+        @endif
+
         <flux:sidebar.nav>
             {{-- -------------------- COMMUNITY -------------------- --}}
             @if ($this->communityBooks->isNotEmpty())
@@ -134,6 +138,13 @@ new class extends Component {
                 </div>
             </flux:sidebar.item>
         </flux:sidebar.nav>
+
+        @if (config('demo.enabled'))
+            <flux:text size="sm" class="px-2 text-zinc-500 dark:text-zinc-400">
+                {{ __('This is a public demo – changes are visible to everyone.') }}
+                <flux:link href="https://github.com/lchristmann/recipe-manager" external>{{ __('Get Recipe Manager') }}</flux:link>
+            </flux:text>
+        @endif
 
         <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name"/>
     </flux:sidebar>
