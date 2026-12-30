@@ -252,6 +252,7 @@ VERSION=1.0.0
 
 ```shell
 docker build \
+  --secret id=composer_auth,src=auth.json \
   -f ./docker/deployment/php-fpm/Dockerfile \
   -t leanderchristmann/recipe-manager:${VERSION} \
   -t leanderchristmann/recipe-manager:latest \

@@ -32,6 +32,8 @@ services:
       context: .
       dockerfile: ./docker/common/php-fpm/Dockerfile
       target: production
+      secrets:
+        - composer_auth
     restart: unless-stopped
     volumes:
       - laravel-public-assets:/var/www/public/build  # Mount built public assets to ensure the manifest.json and hashed files match between Nginx and PHP-FPM
@@ -85,6 +87,11 @@ networks:
   # For example, 'php-fpm' can connect to 'postgres' by using 'postgres' as the hostname.
   # -----------------------------------------------------------
   laravel-production:
+
+secrets:
+  # Flux Pro credentials, only available while the image is built
+  composer_auth:
+    file: ./auth.json
 
 volumes:
   postgres-data-production:

@@ -23,6 +23,8 @@ services:
       context: .
       dockerfile: ./docker/common/php-fpm/Dockerfile
       target: development
+      secrets:
+        - composer_auth
       args:
         UID: ${UID:-1000}
         GID: ${GID:-1000}
@@ -85,6 +87,11 @@ services:
 
 networks:
   laravel-development:
+
+secrets:
+  # Flux Pro credentials, only available while the image is built
+  composer_auth:
+    file: ./auth.json
 
 volumes:
   postgres-data-development:
